@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elva | Player Introduction & Coaching</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-soft: #ffffff;
+      --line: #e5e7eb;
+      --text: #111827;
+      --sub: #6b7280;
+      --point: #2563eb;
+      --point-soft: #eff6ff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    .team-card strong a {
+      color: #4da3ff;
+      text-decoration: none;
+    }
+
+    .team-card strong a:hover {
+      color: #1e7be6;
+      text-decoration: underline;
+    }
+
+    .team-card strong a::after {
+      content: " ↗";
+      font-size: 0.85em;
+      opacity: 0.7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--max), 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 24px;
+      color: var(--sub);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .menu a:hover {
+      color: var(--point);
+    }
+
+    .hero {
+      padding: 76px 0 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--point-soft);
+      color: var(--point);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--point);
+    }
+
+    .hero-text {
+      font-size: 1.08rem;
+      color: #374151;
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .button-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--point);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(37, 99, 235, 0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .hero-note {
+      color: var(--sub);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .info-item span:first-child {
+      color: var(--sub);
+      font-weight: 600;
+    }
+
+    .info-item span:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--sub);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .content-card {
+      padding: 24px;
+    }
+
+    .content-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .content-card p,
+    .content-card li {
+      color: #4b5563;
+    }
+
+    .content-card ul {
+      padding-left: 18px;
+    }
+
+    .section-subtext {
+      color: var(--sub);
+      margin-top: 6px;
+      font-size: 0.98rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .team-card {
+      padding: 18px 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      transition: 0.2s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .team-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .team-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .team-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .team-badge.point {
+      background: #eff6ff;
+      color: var(--point);
+    }
+
+    .coach-box {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    }
+
+    .coach-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .coach-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .coach-list div {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #dbeafe;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    footer {
+      padding: 56px 0 72px;
+      color: var(--sub);
+    }
+
+    .footer-box {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .footer-box p + p {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .grid-3,
+      .grid-2,
+      .coach-box,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ELVA</a>
+      <nav class="menu">
+        <a href="#intro">소개</a>
+        <a href="#career">이력</a>
+        <a href="#style">플레이 스타일</a>
+        <a href="#coaching">강의</a>
+        <a href="#contact">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="intro">
+      <div>
+        <div class="eyebrow">Overwatch DPS Player</div>
+        <h1>
+          안녕하세요,<br />
+          저는 <span>Elva</span>입니다.
+        </h1>
+        <p class="hero-text">
+          대한민국 출신의 오버워치 프로 SUB-DPS 플레이어로 활동해왔습니다.
+          제 플레이와 커리어를 소개하고, 제가 쌓아온 경험을 바탕으로
+          코칭과 피드백도 함께 전하고 있습니다.
+        </p>
+
+        <div class="button-wrap">
+          <a class="btn btn-primary" href="#coaching">강의 문의하기</a>
+          <a class="btn btn-secondary" href="#career">이력 보기</a>
+        </div>
+      </div>
+
+      <div class="card hero-card">
+        <div class="info-list">
+          <div class="info-item">
+            <span>이름</span>
+            <span>Song Hyuk-jun</span>
+          </div>
+          <div class="info-item">
+            <span>활동명</span>
+            <span>Elva</span>
+          </div>
+          <div class="info-item">
+            <span>포지션</span>
+            <span>SUB-DPS</span>
+          </div>
+          <div class="info-item">
+            <span>국적</span>
+            <span>South Korea</span>
+          </div>
+          <div class="info-item">
+            <span>생년월일</span>
+            <span>2003.03.26</span>
+          </div>
+          <div class="info-item">
+            <span>상태</span>
+            <span>Active</span>
+          </div>
+          <div class="info-item">
+            <span>Approx. Winnings</span>
+            <span>$14,886</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <h2>제가 소개하고 싶은 저의 방향</h2>
+        <p>
+          단순히 에임만 좋은 것이 아닌, 교전의 흐름과 위치 선정,
+          그리고 한타의 타이밍을 읽는 플레이를 중요하게 생각합니다.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card content-card">
+          <h3>경기에서 중요하게 보는 것</h3>
+          <p>
+            시야를 넓게 보고, 교전이 열리는 타이밍에 맞춰
+            가장 좋은 각을 잡는 플레이를 지향합니다.
+          </p>
+        </article>
+
+        <article class="card content-card">
+          <h3>팀 게임에서의 역할</h3>
+          <p>
+            딜링 자체보다도, 팀이 싸우기 쉬운 구조를 만드는 것을
+            중요하게 생각합니다.
+          </p>
+        </article>
+
+        <article class="card content-card">
+          <h3>코칭에서 전하고 싶은 것</h3>
+          <p>
+            랭크 게임에서 바로 적용할 수 있는 포지셔닝, 판단, 교전 설계를
+            이해하기 쉽게 전달하는 것을 목표로 합니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="section-head">
+        <h2>커리어 & 이력</h2>
+      </div>
+      <div style="height:18px"></div>
+
+      <div class="card content-card">
+        <h3 style="margin-bottom:8px;">
+          팀 이력
+        </h3>
+        <div class="team-grid">
+          <div class="team-card">
+            <strong><a href="https://x.com/TriumphGamingGG" target="_blank">Exalt(triumph gaming academy)</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <strong><a href="https://x.com/GlobalEsportsIn" target="_blank">Global Esports</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <strong><a href="https://x.com/Odyssey_OW" target="_blank">Odyssey</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <strong><a href="https://x.com/DireWolves" target="_blank">Dire Wolves</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <strong><a href="https://x.com/ObeyAlliance" target="_blank">Obey Alliance</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong>Solus Victorem</strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong><a href="https://x.com/TheRealH0neypot" target="_blank">Honeypot</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <strong><a href="https://x.com/NTMRgg" target="_blank">Gilbert's NM( NTMR ) </a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong><a href="https://x.com/UFQeSport" target="_blank">UFQ Esports</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong><a href="https://x.com/O3Splash" target="_blank">O3 Splash</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong><a href="https://x.com/NG_NyamGaming" target="_blank">Nyam Gaming</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <strong><a href="https://x.com/ZNTRX_sa" target="_blank">ZNTRX</a></strong>
+            <div class="team-meta">
+              <span class="team-badge">Former Team</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="style">
+      <div class="section-head">
+        <h2>플레이 스타일</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card content-card">
+          <h3>Positioning</h3>
+          <p>
+            좋은 각을 오래 유지하고, 위험을 줄이면서도 압박을 계속 줄 수 있는
+            위치 선정에 집중합니다.
+          </p>
+        </article>
+
+        <article class="card content-card">
+          <h3>Timing</h3>
+          <p>
+            먼저 들어가기보다 팀과 타이밍을 맞추고, 상대 스킬과 시선을 읽은 뒤
+            가장 효율적인 진입을 만드는 플레이를 선호합니다.
+          </p>
+        </article>
+
+        <article class="card content-card">
+          <h3>Decision Making</h3>
+          <p>
+            에임과 피지컬만이 아니라, 궁극기 운영과 교전 설계 같은
+            판단 요소까지 함께 중요하게 봅니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="coaching">
+      <div class="section-head">
+        <h2>강의 / 코칭</h2>
+        <p>
+          제 경험을 바탕으로, 실전에 바로 연결되는 피드백을 드리고 싶습니다.
+        </p>
+      </div>
+
+      <div class="card coach-box">
+        <div>
+          <h3>제가 직접 설명하는 코칭</h3>
+          <p style="color:#4b5563;">
+            랭크를 올리는 데 필요한 건 단순한 피지컬만이 아니라,
+            교전을 보는 시야와 판단입니다.
+            리플레이 분석, 라이브 피드백, 포지셔닝 교정처럼
+            실제 플레이에 바로 적용할 수 있는 방향으로 코칭합니다.
+          </p>
+        </div>
+
+        <div class="coach-list">
+          <div>1:1 라이브 피드백</div>
+          <div>리플레이 분석</div>
+          <div>포지셔닝 점검</div>
+          <div>교전 타이밍 / 궁 운영 정리</div>
+          <div>티어별 맞춤 피드백</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>자주 묻는 질문</h2>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item">
+          <strong>Q. 어떤 유저에게 추천하나요?</strong>
+          <p>
+            오버워치를 더 체계적으로 배우고 싶거나, 단순히 판수만 늘리기보다
+            플레이의 방향 자체를 교정하고 싶은 분들께 추천합니다.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <strong>Q. 코칭은 어떤 방식으로 진행되나요?</strong>
+          <p>
+            디스코드 기반 1:1 진행, 리플레이 리뷰, 또는 라이브 플레이 피드백 형식으로 진행합니다.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <strong>Q. 문의는 어디로 하면 되나요?</strong>
+          <p>
+            아래 디스코드, 이메일로 연락을 주시면 답변드리도록 하겠습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <h2>문의</h2>
+      </div>
+
+      <div class="grid-3">
+        <article class="card content-card">
+          <h3>Email</h3>
+          <p>juny0326812@naver.com</p>
+        </article>
+
+        <article class="card content-card">
+          <h3>Discord</h3>
+          <p>
+            <a href="https://discord.gg/3ZeeBaFVGp" target="_blank" class="btn btn-primary">elva_ow</a>
+          </p>
+        </article>
+
+        <article class="card content-card">
+          <h3>X</h3>
+          <p>
+            <a href="https://x.com/Elva_ow" target="_blank" class="btn btn-primary">Elva_ow</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="card footer-box">
+        <p><strong>ELVA</strong></p>
+        <p>Player Introduction & Coaching Page</p>
+        <p>© 2026 ELVA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
